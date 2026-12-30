@@ -29,7 +29,7 @@
 #define SCR_INTM BIT(1)
 #define SCR_CS_MASK 0x7c
 
-static uint8_t base = 0;
+static uint16_t base = 0;
 
 static void spi_irq(struct irq_frame* frame) {
     pic_eoi();

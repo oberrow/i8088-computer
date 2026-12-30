@@ -7,14 +7,9 @@ CPU 8086
 
 global btldr_handoff
 btldr_handoff:
-    push bp
-    mov bp, sp
-
     cli
     cld
 
-    mov ax, [bp+4]
-    
     xor bp,bp
     xor sp,sp
     xor bx,bx
@@ -22,5 +17,8 @@ btldr_handoff:
     xor dx,dx
     xor si,si
     xor di,di
+    xor ax,ax
+
+    mov dl, 0x80
     
-    jmp 0x00:0xfe00
+    jmp 0x00:0x7c00

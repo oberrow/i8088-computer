@@ -1,14 +1,19 @@
 ENTRY(_entry)
 
 MEMORY {
-    ram (rwx)  : ORIGIN = 0x0000, LENGTH = 64K-512
-    ldr (rwx)  : ORIGIN = 0xfe00, LENGTH = 512 
+    ivt (rw)   : ORIGIN = 0x0000, LENGTH = 0x400
+    ram (rwx)  : ORIGIN = 0x7e00, LENGTH = 0x8200
+    ldr (rwx)  : ORIGIN = 0x7c00, LENGTH = 0x200
+/* Rest of RAM is probably hopefully unneeded and extraneous */
     rom (rx)   : ORIGIN = 0xc0000, LENGTH = 256K
     rst (rx)   : ORIGIN = 0xffff0, LENGTH = 16
 }
 
 SECTIONS
 {
+    .ivt (NOLOAD) : {
+        *(.ivt)
+    } > ivt
     _bss_begin = .;
     .bss (NOLOAD) : {
         *(.ivt)

@@ -54,7 +54,7 @@ static void sd_discard(uint8_t count) {
             ch = spi_tx(0xff); // Dummy bytes to read response
     }
 }
-static __attribute__((alias("sd_discard"))) uint8_t sd_read_1b(void);
+static __attribute__((alias("sd_read_r1"))) uint8_t sd_read_1b(void);
 
 static void sd_acmd(void) {
     sd_cmd(55, 0);
@@ -64,6 +64,10 @@ static void sd_acmd(void) {
 static uint16_t crc16(const uint8_t *data, int len);
 
 int sd_initialize(spi_device dev, sd_card* out) {
+#if NO_PROBE
+    return -1;
+#endif
+
     /* "The host shall supply power to the card so that the voltage is
     * reached to VDD_min within 250ms and start to supply at least 74
     * SD clocks to the SD card with keeping CMD line to high. In case

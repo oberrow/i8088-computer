@@ -11,12 +11,20 @@
 typedef uint8_t spi_device;
 
 #ifdef SPI_BITBANG
-// PORTC Upper
-#define SPI_MOSI (22)
-// PORTC Lower
-#define SPI_MISO (19)
-// PORTC Upper
-#define  SPI_CLK (21)
+#   define SPI_MOSI (22)
+#   define SPI_MISO (19)
+#   define SPI_CLK (21)
+#   define SPI_CS0 8
+#   define SPI_CS1 9
+#   define SPI_CS2 10
+#   define SPI_CS3 11
+#   define SPI_CS4 12
+#else
+#   define SPI_CS0 0
+#   define SPI_CS1 1
+#   define SPI_CS2 2
+#   define SPI_CS3 3
+#   define SPI_CS4 4
 #endif
 
 void spi_initialize();
